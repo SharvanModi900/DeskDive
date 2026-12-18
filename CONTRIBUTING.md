@@ -31,70 +31,33 @@ Community expectations are in the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Your first pull request
 
-DeskDive uses the standard GitHub fork-and-pull-request workflow: you push changes to
-your own copy of the repository, then request a merge into `main`. The repository has no
-write access for contributors, so this is the only path to a merged change.
+DeskDive uses the fork-and-pull-request workflow: submit changes from your own fork, then open a pull request against `main`. Work on one issue at a time — one branch and one pull request per issue.
 
-**Work one issue at a time.** One branch, one issue, one pull request. `.github/workflows/pr-gate.yml`
-labels every open PR by diff size (`size/XS` under 30 changed lines, `size/S` under 120, `size/M`
-under 400, `size/L` above), and a focused diff is faster to review and merge than a bundled one.
+### 1. Fork, clone, and add upstream
 
-### 1. Fork, then clone your fork
-
-Fork <https://github.com/lymvista/DeskDive> with the **Fork** button, then clone **your** fork
-rather than the upstream repository. Cloning upstream leaves you with nowhere to push.
+Fork [DeskDive](https://github.com/lymvista/DeskDive) and clone your fork, then track the original repository as `upstream`:
 
 ```sh
 git clone https://github.com/<your-username>/DeskDive.git
 cd DeskDive
-git remote -v   # origin should point at your fork
-```
-
-### 2. Track the upstream repository
-
-Add the canonical repository as a second remote so you can pull official changes:
-
-```sh
 git remote add upstream https://github.com/lymvista/DeskDive.git
 git fetch upstream
 ```
 
-Always fetch from `upstream`, and never push to it.
+### 2. Branch, verify, and push
 
-### 3. Start each change from a fresh branch
-
-Branch from an up-to-date `main`, and name the branch after the issue you are addressing:
+Branch from the latest `upstream/main`, run the relevant checks from [Verification](#verification), then push:
 
 ```sh
 git switch -c fix-123-hud-scale upstream/main
-```
-
-If `main` moves while your branch is open, rebase instead of merging so the PR stays a
-clean set of commits:
-
-```sh
-git fetch upstream
-git rebase upstream/main
-```
-
-### 4. Verify before pushing
-
-Run the checks in [Verification](#verification) for your platform. Add or adjust tests for
-behavior changes, and note anything you could not test on your machine.
-
-### 5. Push and open the pull request
-
-```sh
 git push -u origin fix-123-hud-scale
 ```
 
-GitHub prints a comparison link. Confirm the base is `lymvista/DeskDive` branch `main` and the
-compare head is your fork's branch, then fill in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) —
-the **Verification** and **AI Assistance** fields are the ones most likely to block a review.
+If `upstream/main` moves while you work, `git fetch upstream` and `git rebase upstream/main` before pushing again.
 
-### Resyncing before the next issue
+### 3. Open the pull request, then resync
 
-Once a PR is merged (or before you start unrelated work), refresh your `main`:
+Open a pull request from your fork's branch to `lymvista/DeskDive` on `main`, completing the [pull request template](.github/PULL_REQUEST_TEMPLATE.md). After it merges, refresh `main` before starting the next issue:
 
 ```sh
 git switch main
@@ -102,11 +65,7 @@ git pull upstream main --ff-only
 git push origin main
 ```
 
-Then create a new branch as in step 3. Reusing an already-merged branch for a second issue
-re-opens the closed PR's diff and is the most common way to accidentally bundle two concerns.
-
-> **On Windows:** every command above is identical in PowerShell. Use `scripts/install.ps1` where
-> the docs reference `scripts/install.sh`, and run `sh -n scripts/install.sh` from Git Bash or WSL.
+**Windows:** These commands work in PowerShell. Use `scripts/install.ps1` when installing.
 
 ## AI-assisted contributions
 
